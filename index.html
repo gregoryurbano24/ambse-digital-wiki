@@ -1,2587 +1,1590 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="robots" content="noindex,nofollow">
-<title>AMBSE Digital Experience</title>
+<!-- ==========================================
+     AMBSE DIGITAL EXPERIENCE
+     PREMIUM PRESENTATION DESIGN UPGRADE
+========================================== -->
 
-<style>
+<style id="presentation-upgrade">
+
 :root {
     --red: #A71930;
     --black: #000000;
     --rich-black: #001622;
     --white: #FFFFFF;
     --surface: #10232C;
-    --muted: #C2C6C9;
+    --muted: #D1D5D8;
     --border: #40515B;
 }
 
-* { box-sizing: border-box; }
-
 html {
-    scroll-behavior: smooth;
-    scroll-padding-top: 110px;
+    scroll-padding-top: 115px;
 }
 
 body {
-    margin: 0;
-    background: var(--rich-black);
-    color: var(--white);
-    font-family: Arial, Helvetica, sans-serif;
+    font-size: 22px;
     line-height: 1.65;
+    overflow-x: hidden;
 }
 
-h1, h2, h3, h4, p { margin-top: 0; }
-a { color: inherit; }
-button, input { font: inherit; }
-button { cursor: pointer; }
-[hidden] { display: none !important; }
+main.container {
+    width: 100%;
+    max-width: none;
+}
 
-button:focus-visible,
-a:focus-visible,
-input:focus-visible,
-summary:focus-visible {
-    outline: 3px solid white;
-    outline-offset: 4px;
+main > section {
+    padding: 110px max(6vw, calc((100vw - 1600px) / 2));
+    border-bottom: none;
+    position: relative;
 }
 
 .container {
-    width: min(1400px, 90%);
-    margin: auto;
-}
-
-section {
-    padding: 80px 0;
-    border-bottom: 1px solid var(--border);
-}
-
-.eyebrow {
-    font-size: 11px;
-    font-weight: 800;
-    text-transform: uppercase;
-    letter-spacing: 3px;
-    border-left: 4px solid var(--red);
-    padding-left: 12px;
-    margin-bottom: 20px;
+    width: min(1600px, 90%);
 }
 
 h2 {
-    font-size: clamp(35px, 5vw, 60px);
-    line-height: 1.05;
-    letter-spacing: -2px;
-    margin-bottom: 24px;
+    font-size: clamp(48px, 5.5vw, 84px);
+    line-height: 1.02;
+    letter-spacing: -3px;
+    margin-bottom: 32px;
 }
 
 h3 {
-    font-size: 24px;
+    font-size: clamp(26px, 2.4vw, 36px);
     line-height: 1.2;
 }
 
-p, li { color: var(--muted); }
+h4 {
+    font-size: 25px;
+}
+
+p, li {
+    font-size: 21px;
+    line-height: 1.6;
+}
+
+li {
+    margin-bottom: 13px;
+}
 
 .intro {
-    font-size: 18px;
-    max-width: 850px;
-    margin-bottom: 35px;
+    font-size: clamp(22px, 2vw, 27px);
+    max-width: 1150px;
+    margin-bottom: 55px;
+    line-height: 1.5;
 }
 
-.grid {
-    display: grid;
-    grid-template-columns:
-        repeat(auto-fit, minmax(min(100%, 260px), 1fr));
-    gap: 18px;
-}
-
-.card {
-    background: var(--black);
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    padding: 26px;
-    transition: transform .2s, border-color .2s;
-}
-
-.card:hover {
-    border-color: var(--red);
-    transform: translateY(-3px);
-}
-
-.card p:last-child { margin-bottom: 0; }
-
-.button {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    padding: 13px 20px;
-    background: var(--red);
-    color: white;
-    border: 1px solid var(--red);
-    border-radius: 5px;
-    text-decoration: none;
-    font-weight: 700;
-    transition: background .2s;
-}
-
-.button:hover { background: #851426; }
-
-.secondary {
-    background: transparent;
-    border-color: var(--border);
-}
-
-.secondary:hover { background: var(--surface); }
-
-.badge {
-    display: inline-block;
-    background: var(--red);
-    color: white;
-    padding: 5px 10px;
-    font-size: 10px;
-    letter-spacing: 1px;
-    font-weight: bold;
-    text-transform: uppercase;
-    border-radius: 3px;
-    margin-bottom: 16px;
+.eyebrow {
+    font-size: 14px;
+    letter-spacing: 4px;
+    margin-bottom: 25px;
+    border-left-width: 6px;
+    padding-left: 15px;
 }
 
 .small {
-    color: var(--muted);
-    font-size: 12px;
+    font-size: 16px;
+}
+
+.badge {
+    font-size: 13px;
+    padding: 8px 13px;
+    letter-spacing: 1.5px;
+    margin-bottom: 25px;
+}
+
+.button {
+    font-size: 18px;
+    padding: 17px 26px;
+    border-radius: 4px;
+}
+
+.grid {
+    grid-template-columns:
+        repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+    gap: 25px;
+}
+
+.card {
+    padding: 35px;
+    border-radius: 4px;
+    box-shadow: none;
+}
+
+.card:hover {
+    transform: translateY(-4px);
 }
 
 .split {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 20px;
+    gap: 30px;
 }
-
-.spaced { margin-top: 35px; }
 
 /* NAVIGATION */
 
 header {
-    position: sticky;
-    top: 0;
-    z-index: 100;
-    background: var(--black);
-    border-bottom: 1px solid var(--border);
+    box-shadow: 0 2px 20px rgba(0,0,0,.2);
 }
 
 .navigation {
-    min-height: 80px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 20px;
+    min-height: 96px;
 }
 
 .logo {
-    display: flex;
-    gap: 12px;
-    align-items: center;
-    text-decoration: none;
-    font-size: 15px;
-    font-weight: 900;
-    letter-spacing: 1px;
-}
-
-.logo-mark {
-    width: 6px;
-    height: 38px;
-    background: var(--red);
-    transform: skew(-12deg);
+    font-size: 19px;
 }
 
 .logo small {
-    display: block;
-    font-size: 9px;
-    letter-spacing: 2px;
-    color: var(--muted);
+    font-size: 11px;
 }
 
 nav {
-    display: flex;
-    gap: 20px;
-    flex-wrap: wrap;
+    gap: 25px;
 }
 
 nav a {
-    color: var(--muted);
-    text-decoration: none;
-    font-size: 13px;
+    font-size: 16px;
 }
 
-nav a:hover { color: white; }
+.navigation .button {
+    font-size: 15px;
+    padding: 13px 18px;
+}
 
-/* HERO */
+/* 01 / HERO */
 
-.hero {
-    min-height: 650px;
-    display: grid;
-    grid-template-columns: 1fr 1.1fr;
+#home {
+    background:
+        linear-gradient(
+            120deg,
+            #000000,
+            #001622 75%
+        );
+    min-height: calc(100vh - 96px);
     align-items: center;
-    gap: 55px;
+    gap: 60px;
 }
 
 .hero h1 {
-    font-size: clamp(58px, 7.5vw, 108px);
+    font-size: clamp(76px, 8.5vw, 145px);
+    letter-spacing: -7px;
     line-height: .94;
-    letter-spacing: -6px;
-    margin-bottom: 30px;
+    margin-bottom: 40px;
 }
 
 .hero h1 span {
-    display: inline-block;
-    border-bottom: 7px solid var(--red);
-    padding-bottom: 10px;
+    border-bottom-width: 10px;
 }
 
 .hero p {
-    font-size: 19px;
-    max-width: 620px;
-}
-
-.actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 12px;
-    margin-top: 25px;
+    font-size: clamp(22px, 2vw, 28px);
+    max-width: 850px;
 }
 
 .hero-stats {
-    display: flex;
-    gap: 25px;
-    margin-top: 35px;
-    border-top: 1px solid var(--border);
-    padding-top: 25px;
+    margin-top: 50px;
+    padding-top: 30px;
 }
 
-.hero-stats div { flex: 1; }
-
 .hero-stats strong {
-    display: block;
-    font-size: 32px;
-    line-height: 1.2;
+    font-size: 48px;
 }
 
 .hero-stats span {
-    font-size: 10px;
-    letter-spacing: 1px;
-    text-transform: uppercase;
-    color: var(--muted);
+    font-size: 13px;
 }
 
-/* DIGITAL ARCHITECTURE */
-
 .architecture {
-    padding: 24px;
-    background: var(--black);
-    border: 1px solid var(--border);
-    border-radius: 12px;
+    padding: 30px;
+    border-radius: 4px;
+    border-color: #687780;
 }
 
 .architecture-heading {
-    font-size: 10px;
-    text-transform: uppercase;
-    letter-spacing: 2px;
-    color: var(--muted);
-    margin-bottom: 22px;
-    display: flex;
-    justify-content: space-between;
-}
-
-.architecture-brands {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 8px;
+    font-size: 13px;
+    letter-spacing: 1.5px;
+    margin-bottom: 25px;
 }
 
 .brand-selector {
-    background: var(--rich-black);
-    color: white;
-    border: 1px solid var(--border);
-    border-radius: 4px;
-    padding: 15px 5px;
-    min-height: 80px;
-    font-size: 11px;
-    font-weight: bold;
-    transition: .2s;
-}
-
-.brand-selector:hover,
-.brand-selector[aria-pressed="true"] {
-    background: var(--red);
-    border-color: white;
+    font-size: 14px;
+    min-height: 95px;
+    padding: 15px 8px;
 }
 
 .brand-selector small {
-    display: block;
-    font-size: 9px;
-    margin-top: 6px;
-    font-weight: normal;
-}
-
-.connector {
-    height: 25px;
-    width: 75%;
-    border-bottom: 1px solid #89969D;
-    border-left: 1px solid #89969D;
-    border-right: 1px solid #89969D;
-    margin: auto;
-}
-
-.stem {
-    width: 1px;
-    height: 24px;
-    margin: auto;
-    background: #89969D;
+    font-size: 12px;
 }
 
 .architecture-core {
-    background: var(--red);
-    padding: 24px 12px;
-    text-align: center;
-    font-size: 25px;
-    font-weight: 900;
-    border-radius: 4px;
+    font-size: clamp(28px, 2.8vw, 40px);
+    padding: 30px 15px;
 }
 
 .architecture-core small {
-    display: block;
-    font-size: 10px;
-    letter-spacing: 2px;
-    font-weight: normal;
-}
-
-.capabilities {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 8px;
+    font-size: 12px;
+    margin-top: 10px;
 }
 
 .capability {
-    display: block;
-    text-align: center;
-    text-decoration: none;
-    font-size: 11px;
-    font-weight: bold;
-    background: var(--rich-black);
-    border: 1px solid var(--border);
-    border-radius: 4px;
-    padding: 15px 6px;
-    transition: .2s;
-}
-
-.capability:hover {
-    background: var(--surface);
-    border-color: white;
+    font-size: 15px;
+    padding: 20px 8px;
 }
 
 .capability span {
-    display: block;
-    color: var(--muted);
-    font-size: 10px;
-    font-weight: normal;
-    margin-top: 6px;
+    font-size: 13px;
 }
 
 .foundation {
-    display: block;
-    text-decoration: none;
-    text-align: center;
-    border: 1px solid var(--border);
-    padding: 15px;
-    margin-top: 10px;
-    font-size: 11px;
-    letter-spacing: 1px;
+    padding: 20px;
+    font-size: 14px;
 }
 
 .foundation strong {
-    font-size: 16px;
-    letter-spacing: 0;
+    font-size: 22px;
 }
 
 .brand-description {
-    background: var(--rich-black);
-    border-left: 4px solid var(--red);
-    padding: 15px;
-    font-size: 13px;
-    min-height: 100px;
-    margin-top: 18px;
+    font-size: 17px;
+    padding: 20px;
+    min-height: 115px;
 }
 
-/* BRANDS */
+/* LIGHT SECTION SYSTEM */
 
-.brand-card { border-top: 4px solid var(--red); }
-
-.brand-number {
-    font-size: 45px;
-    font-weight: 900;
-    line-height: 1;
-    margin-bottom: 20px;
+#brands,
+#products,
+#impact {
+    background: #FFFFFF;
+    color: #000000;
+    --muted: #454545;
+    --border: #D0D0D0;
 }
 
-ul { padding-left: 18px; }
-li { margin-bottom: 8px; }
-
-/* PEOPLE */
-
-.people-grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 18px;
+#brands .card,
+#products .card,
+#impact .card {
+    background: #FFFFFF;
+    color: #000000;
+    border-color: #D0D0D0;
 }
 
-.person {
-    background: var(--black);
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    padding: 24px;
-    transition: .2s;
+#brands p,
+#brands li,
+#products p,
+#products li,
+#impact p,
+#impact li {
+    color: #454545;
 }
 
-.person:hover {
-    border-color: var(--red);
-    transform: translateY(-3px);
+#brands .eyebrow,
+#products .eyebrow,
+#impact .eyebrow {
+    color: #A71930;
 }
 
-.avatar {
-    width: 64px;
-    height: 64px;
-    border-radius: 50%;
-    background: var(--red);
-    color: white;
-    font-size: 21px;
-    font-weight: 800;
-    display: grid;
-    place-items: center;
-    margin-bottom: 20px;
+#brands .card:hover,
+#products .card:hover,
+#impact .card:hover {
+    border-color: #A71930;
 }
 
-.person h3 {
-    font-size: 21px;
-    margin-bottom: 8px;
+/* 02 / BRANDS */
+
+#brands .grid {
+    grid-template-columns: repeat(2, minmax(0,1fr));
 }
 
-.role {
-    color: white;
-    font-size: 13px;
-    font-weight: bold;
-}
-
-.person p { font-size: 13px; }
-.person p:last-child { margin-bottom: 0; }
-
-.team-groups {
-    display: grid;
-    grid-template-columns: 3fr 2fr;
-    gap: 20px;
-    margin-top: 28px;
-}
-
-.team-group {
-    padding: 24px;
-    border: 1px solid var(--border);
-    border-top: 4px solid var(--red);
-    border-radius: 10px;
-}
-
-.team-group .people-grid {
-    grid-template-columns:
-        repeat(auto-fit, minmax(min(100%, 160px), 1fr));
-}
-
-.team-group .person { padding: 18px; }
-
-.team-group > p {
-    font-size: 14px;
-}
-
-.seasonal {
-    display: grid;
-    grid-template-columns: 1fr 2fr;
-    align-items: center;
-    gap: 25px;
-    padding: 24px;
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    margin-top: 28px;
-}
-
-.seasonal-profile {
-    display: flex;
-    align-items: center;
-    gap: 18px;
-}
-
-.seasonal-profile .avatar {
-    width: 50px;
-    height: 50px;
-    font-size: 16px;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    margin-bottom: 0;
-    flex-shrink: 0;
-}
-
-.seasonal h3,
-.seasonal h4 { margin-bottom: 5px; }
-
-.seasonal p {
-    font-size: 13px;
-    margin-bottom: 5px;
-}
-
-/* PRODUCTS */
-
-.controls {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-    margin: 25px 0;
-}
-
-.filter {
-    background: var(--black);
-    color: white;
-    border: 1px solid var(--border);
-    border-radius: 5px;
-    padding: 11px 17px;
-}
-
-.filter[aria-pressed="true"] {
-    background: var(--red);
-    border-color: var(--red);
-}
-
-.controls input {
-    flex: 1;
-    min-width: 200px;
-    background: var(--black);
-    color: white;
-    border: 1px solid var(--border);
-    border-radius: 5px;
-    padding: 12px;
-}
-
-.product-card {
-    display: flex;
-    flex-direction: column;
-}
-
-.flagship {
-    border-top: 4px solid var(--red);
-    background: linear-gradient(
-        145deg,
-        #281014,
-        var(--black) 70%
-    );
-}
-
-.product-number {
-    font-size: 36px;
-    font-weight: 900;
-    margin-bottom: 12px;
-}
-
-.product-meta {
-    margin-top: auto;
-    border-top: 1px solid var(--border);
-    padding-top: 15px;
-    font-size: 12px;
-}
-
-.product-meta p { margin-bottom: 8px; }
-
-/* PROJECT WORKFLOW */
-
-.workflow {
-    display: grid;
-    grid-template-columns: repeat(8, 1fr);
-    gap: 8px;
-    margin: 25px 0 18px;
-}
-
-.workflow button {
-    color: white;
-    background: var(--black);
-    border: 1px solid var(--border);
-    border-radius: 5px;
-    min-height: 96px;
-    padding: 12px;
-    text-align: left;
-    font-size: 13px;
-}
-
-.workflow button span {
-    display: block;
-    font-size: 11px;
-    color: var(--muted);
-    margin-bottom: 8px;
-}
-
-.workflow button[aria-pressed="true"] {
-    background: var(--red);
-    border-color: var(--red);
-}
-
-.workflow button[aria-pressed="true"] span {
-    color: white;
-}
-
-.workflow-detail {
-    background: var(--black);
-    border-left: 4px solid var(--red);
-    border-radius: 0 8px 8px 0;
-    min-height: 230px;
-    padding: 28px;
-}
-
-.workflow-outcome {
-    border-top: 1px solid var(--border);
-    padding-top: 15px;
-    font-size: 13px;
-}
-
-/* MONDAY.COM */
-
-.board-row {
-    display: grid;
-    grid-template-columns: 1fr 120px;
-    align-items: center;
-    gap: 8px;
-    padding: 13px 0;
-    border-bottom: 1px solid var(--border);
-    font-size: 13px;
-}
-
-.board-row:last-child { border-bottom: 0; }
-
-.status {
-    text-align: center;
-    font-size: 10px;
-    font-weight: bold;
-    padding: 8px 5px;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 3px;
-}
-
-.status.complete {
-    background: var(--red);
-    border-color: var(--red);
-}
-
-.stats-grid {
-    display: grid;
-    grid-template-columns:
-        repeat(auto-fit, minmax(145px, 1fr));
-    gap: 12px;
-    margin: 25px 0;
-}
-
-.stat-card {
-    padding: 23px;
-    background: var(--black);
-    border: 1px solid var(--border);
-    border-top: 3px solid var(--red);
-    border-radius: 7px;
-}
-
-.stat-number {
-    font-size: 40px;
-    font-weight: 900;
-    line-height: 1;
-    letter-spacing: -2px;
-}
-
-.stat-card p {
-    font-size: 12px;
-    margin: 12px 0 0;
-}
-
-.progress {
-    height: 12px;
-    border-radius: 10px;
-    background: var(--surface);
+#brands .brand-card {
+    padding: 40px;
+    border-top: 8px solid #A71930;
+    position: relative;
     overflow: hidden;
-    margin: 20px 0;
 }
 
-.progress-fill {
-    height: 100%;
-    background: var(--red);
-    transition: width .2s;
-}
-
-.workload-card {
-    border-top: 4px solid var(--red);
-}
-
-.workload-number {
-    font-size: 60px;
-    font-weight: 900;
+#brands .brand-number {
+    font-size: 75px;
     line-height: 1;
-    margin-bottom: 20px;
+    color: #A71930;
+    letter-spacing: -5px;
+    margin-bottom: 25px;
 }
 
-.subsection { margin-top: 65px; }
-
-/* IMPACT */
-
-.case-study {
-    border-top: 4px solid var(--red);
-    min-height: 280px;
-    display: flex;
-    flex-direction: column;
+#brands h3 {
+    font-size: 38px;
 }
 
-.case-study .small { margin-top: auto; }
-
-/* REQUEST CENTER */
-
-.request-card {
-    display: flex;
-    flex-direction: column;
+#brands .brand-card:nth-child(even) {
+    background: #001622;
+    color: #FFFFFF;
+    border-color: #001622;
+    border-top-color: #A71930;
 }
 
-.request-card .button { margin-top: auto; }
-.request-card .button + .button { margin-top: 10px; }
+#brands .brand-card:nth-child(even) p,
+#brands .brand-card:nth-child(even) li {
+    color: #D1D5D8;
+}
 
-.checklist label {
-    display: flex;
-    align-items: flex-start;
-    gap: 10px;
-    padding: 12px 0;
-    border-bottom: 1px solid var(--border);
+#brands .brand-card:nth-child(even) .brand-number {
+    color: #FFFFFF;
+}
+
+/* 03 / OUR PEOPLE */
+
+#team {
+    background: #000000;
+    color: #FFFFFF;
+}
+
+#team .person {
+    background: #001622;
+    border-color: #40515B;
+    padding: 30px;
+    border-radius: 4px;
+}
+
+#team .avatar {
+    width: 80px;
+    height: 80px;
+    font-size: 27px;
+    margin-bottom: 25px;
+}
+
+#team .person h3 {
+    font-size: 30px;
+    line-height: 1.15;
+}
+
+#team .person p {
+    font-size: 19px;
+}
+
+#team .person .role {
+    font-size: 18px;
+    line-height: 1.4;
+}
+
+#team .people-grid {
+    gap: 24px;
+}
+
+#team .team-groups {
+    grid-template-columns: 1fr;
+    gap: 30px;
+    margin-top: 50px;
+}
+
+#team .team-group {
+    padding: 35px;
+    background: #101719;
+    border: 1px solid #40515B;
+    border-top: 7px solid #A71930;
+    border-radius: 4px;
+}
+
+#team .team-group .people-grid {
+    grid-template-columns:
+        repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+}
+
+#team .team-group > h3 {
+    font-size: 35px;
+}
+
+#team .team-group > p {
+    font-size: 22px;
+}
+
+#team .team-group ul {
+    columns: 2;
+    column-gap: 45px;
+}
+
+#team .seasonal {
+    background: #101719;
+    padding: 30px;
+    margin-top: 35px;
+}
+
+#team .seasonal p {
+    font-size: 18px;
+}
+
+#team .seasonal-profile .avatar {
+    width: 65px;
+    height: 65px;
+    font-size: 23px;
+}
+
+#team .split.spaced {
+    margin-top: 55px;
+}
+
+#team .split .card {
+    background: #001622;
+    border-left: 6px solid #A71930;
+}
+
+/* 04 / PRODUCT PORTFOLIO */
+
+#products .controls {
+    gap: 12px;
+    margin-bottom: 35px;
+}
+
+#products .filter {
+    background: #FFFFFF;
+    border-color: #999999;
+    color: #000000;
+    font-size: 18px;
+    padding: 14px 22px;
+}
+
+#products .filter[aria-pressed="true"] {
+    background: #A71930;
+    border-color: #A71930;
+    color: #FFFFFF;
+}
+
+#products .controls input {
+    color: #000000;
+    background: #F4F4F4;
+    border-color: #999999;
+    font-size: 19px;
+    padding: 15px;
+}
+
+#products .controls input::placeholder {
+    color: #666666;
+}
+
+#products :focus-visible,
+#brands :focus-visible,
+#impact :focus-visible {
+    outline-color: #A71930;
+}
+
+#productGrid {
+    grid-template-columns:
+        repeat(3, minmax(0, 1fr));
+    gap: 25px;
+}
+
+#products .product-card {
+    min-height: 420px;
+    padding: 35px;
+}
+
+#products .product-card h3 {
+    font-size: 34px;
+}
+
+#products .product-card > p {
+    font-size: 21px;
+}
+
+#products .product-card .product-number {
+    font-size: 60px;
+    color: #A71930;
+    letter-spacing: -4px;
+}
+
+#products .product-card .badge {
+    align-self: flex-start;
+}
+
+#products .product-meta {
+    font-size: 16px;
+    border-top-color: #D0D0D0;
+}
+
+#products .product-meta p {
+    font-size: 16px;
+    margin-bottom: 10px;
+}
+
+#products .product-card.flagship {
+    background: #001622;
+    color: #FFFFFF;
+    border: 1px solid #001622;
+    border-top: 8px solid #A71930;
+}
+
+#products .flagship p {
+    color: #D1D5D8;
+}
+
+#products .flagship .product-number {
+    color: #FFFFFF;
+}
+
+#products .flagship .product-meta {
+    border-top-color: #40515B;
+}
+
+/* 05 / PROJECT MANAGEMENT */
+
+#workflow {
+    background: #001622;
+    color: #FFFFFF;
+}
+
+#workflow .workflow {
+    margin-top: 45px;
+    gap: 12px;
+}
+
+#workflow .workflow button {
+    font-size: 17px;
+    min-height: 125px;
+    padding: 18px 15px;
+    border-radius: 4px;
+}
+
+#workflow .workflow button span {
+    font-size: 24px;
+    font-weight: 800;
+    margin-bottom: 15px;
+}
+
+#workflow .workflow-detail {
+    padding: 40px;
+    min-height: 265px;
+    border-left-width: 8px;
+}
+
+#workflow .workflow-detail h3 {
+    font-size: 42px;
+}
+
+#workflow .workflow-detail p {
+    font-size: 23px;
+    max-width: 1200px;
+}
+
+#workflow .workflow-outcome {
+    font-size: 20px;
+    margin-top: 25px;
+    padding-top: 20px;
+}
+
+#workflow .subsection {
+    margin-top: 85px;
+}
+
+#workflow .board-row {
+    font-size: 19px;
+    grid-template-columns: 1fr 160px;
+    padding: 20px 0;
+}
+
+#workflow .status {
     font-size: 14px;
-    color: var(--muted);
-    cursor: pointer;
+    padding: 12px 8px;
 }
 
-.checklist input {
-    accent-color: var(--red);
-    width: 18px;
-    height: 18px;
-    flex-shrink: 0;
+#workflow .split .card {
+    padding: 35px;
 }
 
-details {
-    border-bottom: 1px solid var(--border);
-    padding: 16px 0;
+/* 06 / WORKLOAD FEATURE */
+
+.workload-feature {
+    background: #A71930 !important;
+    color: #FFFFFF;
+    padding:
+        100px max(6vw, calc((100vw - 1600px) / 2))
+        !important;
 }
 
-details:last-child { border-bottom: 0; }
+.workload-feature .eyebrow {
+    border-left-color: #FFFFFF;
+}
 
-summary {
-    cursor: pointer;
+.workload-feature h2 {
+    font-size: clamp(52px, 6.5vw, 105px);
+    letter-spacing: -4px;
+}
+
+.workload-feature p,
+.workload-feature li,
+.workload-feature .small {
+    color: #FFFFFF;
+}
+
+.workload-feature .grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 35px;
+}
+
+.workload-feature .workload-card {
+    background: transparent;
+    border: none;
+    border-top: 2px solid rgba(255,255,255,.6);
+    border-radius: 0;
+    padding: 30px 0;
+}
+
+.workload-feature .workload-number {
+    font-size: 105px;
+    letter-spacing: -7px;
+    font-weight: 900;
+    opacity: .85;
+}
+
+.workload-feature h3 {
+    font-size: 40px;
+    margin-bottom: 25px;
+}
+
+.workload-feature .workload-card:hover {
+    transform: none;
+}
+
+/* 07 / IMPACT */
+
+#impact .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 30px;
+}
+
+#impact .case-study {
+    min-height: 330px;
+    padding: 40px;
+    border-top: 8px solid #A71930;
+}
+
+#impact .case-study h3 {
+    font-size: 40px;
+}
+
+#impact .case-study p {
+    font-size: 23px;
+}
+
+#impact .case-study .small {
+    color: #A71930;
+    font-size: 16px;
     font-weight: bold;
+    margin-top: auto;
 }
 
-details p { margin: 12px 0 0; }
+#impact .badge {
+    align-self: flex-start;
+}
 
-/* FOOTER */
+/* 08 / REQUEST CENTER */
+
+#requests {
+    background: #000000;
+    color: #FFFFFF;
+}
+
+#requests .request-card {
+    background: #001622;
+    border-top: 7px solid #A71930;
+    padding: 35px;
+}
+
+#requests .request-card h3 {
+    font-size: 32px;
+}
+
+#requests .request-card p {
+    font-size: 21px;
+}
+
+#requests .request-card .button {
+    padding: 19px 20px;
+    font-size: 19px;
+}
+
+#requests .checklist label {
+    font-size: 20px;
+    padding: 18px 0;
+}
+
+#requests .checklist input {
+    width: 24px;
+    height: 24px;
+}
+
+#requests summary {
+    font-size: 21px;
+    line-height: 1.4;
+    padding: 8px 0;
+}
+
+#requests details p {
+    font-size: 20px;
+}
 
 footer {
-    background: var(--black);
-    padding: 45px 0;
-    font-size: 13px;
+    border-top: 6px solid #A71930;
+    background: #001622;
+    padding: 60px 0;
+}
+
+footer p {
+    font-size: 17px;
 }
 
 .footer-brand {
-    font-size: 20px;
-    font-weight: 900;
-    margin-bottom: 15px;
+    font-size: 27px;
+}
+
+/* ==========================================
+   PRESENTATION MODE CONTROLS
+========================================== */
+
+#presentationControls {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    position: fixed;
+    bottom: 22px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 1000;
+    background: #000000;
+    color: #FFFFFF;
+    border: 1px solid #52636B;
+    border-radius: 8px;
+    padding: 10px;
+    box-shadow: 0 8px 35px rgba(0,0,0,.35);
+    max-width: calc(100vw - 24px);
+}
+
+#presentationControls button {
+    background: #001622;
+    color: #FFFFFF;
+    border: 1px solid #52636B;
+    border-radius: 4px;
+    padding: 10px 17px;
+    font-size: 15px;
+    font-weight: bold;
+}
+
+#presentationControls button:hover {
+    background: #A71930;
+}
+
+#presentationControls button:disabled {
+    opacity: .4;
+    cursor: default;
+}
+
+#presentationControls button.mode-active {
+    background: #A71930;
+    border-color: #A71930;
+}
+
+#presentationCounter {
+    min-width: 65px;
+    text-align: center;
+    font-size: 15px;
+    font-weight: bold;
+}
+
+#presentationSection {
+    color: #D1D5D8;
+    font-size: 14px;
+    min-width: 115px;
+}
+
+#readingProgress {
+    height: 4px;
+    width: 0;
+    background: #A71930;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 1100;
+}
+
+body.presentation-mode header {
+    display: none;
+}
+
+body.presentation-mode main > section {
+    min-height: 100vh;
+    padding-top: 65px;
+    padding-bottom: 100px;
+}
+
+body.presentation-mode {
+    scroll-padding-top: 0;
+}
+
+body.presentation-mode #home {
+    min-height: 100vh;
+}
+
+body.presentation-mode footer {
+    padding-bottom: 100px;
+}
+
+/* TV / LARGE SCREEN OPTIMIZATION */
+
+@media (min-width: 1600px) {
+
+    body.presentation-mode {
+        font-size: 24px;
+    }
+
+    body.presentation-mode p,
+    body.presentation-mode li {
+        font-size: 25px;
+    }
+
+    body.presentation-mode .person p {
+        font-size: 22px;
+    }
+
+    body.presentation-mode .person h3 {
+        font-size: 34px;
+    }
+
+    body.presentation-mode .intro {
+        font-size: 30px;
+    }
+
+    body.presentation-mode .product-meta p {
+        font-size: 19px;
+    }
+
+    body.presentation-mode .workflow button {
+        font-size: 19px;
+    }
+
 }
 
 /* RESPONSIVE */
 
-@media (max-width: 1100px) {
-    .hero { grid-template-columns: 1fr; }
-    .architecture { max-width: 800px; }
-    .navigation {
-        flex-wrap: wrap;
-        padding: 15px 0;
+@media (max-width: 1150px) {
+
+    main > section {
+        padding: 80px 5vw;
     }
-    .workflow {
+
+    #productGrid {
+        grid-template-columns: repeat(2, minmax(0,1fr));
+    }
+
+    #workflow .workflow {
         grid-template-columns: repeat(4, 1fr);
     }
-    .team-groups { grid-template-columns: 1fr; }
+
+    .workload-feature {
+        padding: 80px 5vw !important;
+    }
+
+    .workload-feature .grid {
+        grid-template-columns: 1fr;
+    }
+
 }
 
-@media (max-width: 650px) {
-    section { padding: 50px 0; }
-    header { position: static; }
-    .hero {
-        min-height: auto;
-        gap: 30px;
+@media (max-width: 750px) {
+
+    main > section {
+        padding: 55px 5vw;
     }
+
+    body {
+        font-size: 18px;
+    }
+
+    h2 {
+        font-size: 44px;
+        letter-spacing: -2px;
+    }
+
+    p, li {
+        font-size: 18px;
+    }
+
+    .intro {
+        font-size: 20px;
+    }
+
+    #home {
+        gap: 35px;
+        min-height: auto;
+    }
+
     .hero h1 {
-        font-size: clamp(52px, 12vw, 80px);
+        font-size: clamp(60px, 12vw, 95px);
         letter-spacing: -4px;
     }
-    .hero p { font-size: 17px; }
-    .split, .seasonal {
+
+    .hero p {
+        font-size: 21px;
+    }
+
+    #brands .grid,
+    #impact .grid,
+    #productGrid,
+    #team .people-grid {
         grid-template-columns: 1fr;
     }
-    .people-grid {
-        grid-template-columns: 1fr;
+
+    #team .team-group ul {
+        columns: 1;
     }
-    .workflow {
+
+    #workflow .workflow {
         grid-template-columns: repeat(2, 1fr);
     }
-    .architecture-brands {
-        grid-template-columns: repeat(2, 1fr);
+
+    #workflow .board-row {
+        grid-template-columns: 1fr 120px;
+        font-size: 15px;
     }
-    .capabilities {
-        grid-template-columns: repeat(2, 1fr);
+
+    #workflow .status {
+        font-size: 12px;
     }
-    .architecture { padding: 16px; }
-    .connector { display: none; }
-    .architecture-core { font-size: 20px; }
-    .architecture-core small {
-        font-size: 9px;
-        letter-spacing: 1px;
+
+    #presentationControls {
+        padding: 7px;
+        gap: 6px;
+        bottom: 12px;
+        width: max-content;
     }
-    .hero-stats { gap: 12px; }
-    .card, .person { padding: 20px; }
-    nav { gap: 12px; }
-    .team-group { padding: 16px; }
+
+    #presentationControls button {
+        padding: 9px 12px;
+        font-size: 12px;
+    }
+
+    #presentationSection {
+        display: none;
+    }
+
+    #presentationCounter {
+        font-size: 12px;
+        min-width: 40px;
+    }
+
+    .workload-feature {
+        padding: 60px 5vw !important;
+    }
+
+    .workload-feature h2 {
+        font-size: 54px;
+    }
+
+    .architecture {
+        padding: 18px;
+    }
+
+    .brand-selector {
+        font-size: 12px;
+    }
+
+    .capability {
+        font-size: 13px;
+    }
+
+    .capability span {
+        font-size: 11px;
+    }
+
+    .architecture-core {
+        font-size: 25px;
+    }
+
+    #products .product-card {
+        min-height: auto;
+    }
+
+    #brands .card,
+    #products .card,
+    #impact .card,
+    #team .person,
+    #requests .card {
+        padding: 25px;
+    }
+
 }
 
 @media (prefers-reduced-motion: reduce) {
+
     * {
         scroll-behavior: auto !important;
         transition: none !important;
     }
+
 }
+
 </style>
-</head>
-
-<body>
-
-<header>
-    <div class="container navigation">
-        <a href="#home" class="logo">
-            <span class="logo-mark"></span>
-            <span>
-                AMBSE DIGITAL
-                <small>DIGITAL EXPERIENCE</small>
-            </span>
-        </a>
-
-        <nav aria-label="Main navigation">
-            <a href="#brands">Our Brands</a>
-            <a href="#team">Our People</a>
-            <a href="#products">Products</a>
-            <a href="#workflow">How We Work</a>
-            <a href="#impact">Our Impact</a>
-        </nav>
-
-        <a href="#requests" class="button">
-            Submit a Request &#8599;
-        </a>
-    </div>
-</header>
-
-<main class="container">
-
-<!-- HERO -->
-
-<section class="hero" id="home">
-
-    <div>
-        <div class="eyebrow">
-            AMBSE Digital Experience
-        </div>
-
-        <h1>
-            Connected<br>
-            by <span>digital.</span>
-        </h1>
-
-        <p>
-            One shared digital team powering the products,
-            platforms and technology behind four extraordinary
-            brands. We connect business objectives with
-            meaningful digital experiences.
-        </p>
-
-        <div class="actions">
-            <a class="button" href="#products">
-                Explore Our Products &#8594;
-            </a>
-            <a class="button secondary" href="#workflow">
-                Discover How We Work
-            </a>
-        </div>
-
-        <div class="hero-stats">
-            <div>
-                <strong>04</strong>
-                <span>Brands Supported</span>
-            </div>
-            <div>
-                <strong>06</strong>
-                <span>Flagship Products</span>
-            </div>
-            <div>
-                <strong>01</strong>
-                <span>Connected Team</span>
-            </div>
-        </div>
-    </div>
-
-    <div class="architecture">
-
-        <div class="architecture-heading">
-            <span>Digital Experience Architecture</span>
-            <span>Interactive</span>
-        </div>
-
-        <div class="architecture-brands">
-
-            <button type="button" class="brand-selector"
-                    data-brand="falcons" aria-pressed="false">
-                ATLANTA<br>FALCONS
-                <small>NFL</small>
-            </button>
-
-            <button type="button" class="brand-selector"
-                    data-brand="united" aria-pressed="false">
-                ATLANTA<br>UNITED
-                <small>MLS</small>
-            </button>
-
-            <button type="button" class="brand-selector"
-                    data-brand="mbs" aria-pressed="false">
-                MERCEDES-BENZ<br>STADIUM
-                <small>Venue</small>
-            </button>
-
-            <button type="button" class="brand-selector"
-                    data-brand="city" aria-pressed="false">
-                ATLANTA<br>CITY FC
-                <small>NWSL</small>
-            </button>
-
-        </div>
-
-        <div class="connector"></div>
-        <div class="stem"></div>
-
-        <div class="architecture-core">
-            DIGITAL EXPERIENCE
-            <small>SHARED SERVICES / PRODUCT / TECHNOLOGY</small>
-        </div>
-
-        <div class="stem"></div>
-
-        <div class="capabilities">
-
-            <a class="capability" href="#products"
-               data-search="Websites">
-                01 / WEB
-                <span>Websites &amp; CMS</span>
-            </a>
-
-            <a class="capability" href="#products"
-               data-search="Mobile">
-                02 / MOBILE
-                <span>Apps &amp; Rover</span>
-            </a>
-
-            <a class="capability" href="#products"
-               data-search="Iterable">
-                03 / LIFECYCLE
-                <span>Iterable &amp; Journeys</span>
-            </a>
-
-            <a class="capability" href="#products"
-               data-search="Mappedin">
-                04 / WAYFINDING
-                <span>Mappedin</span>
-            </a>
-
-            <a class="capability" href="#products"
-               data-search="Ask Arthur">
-                05 / INTELLIGENCE
-                <span>Ask Arthur &amp; AI</span>
-            </a>
-
-            <a class="capability" href="#products"
-               data-search="Acquisition">
-                06 / ACQUISITION
-                <span>Forms &amp; Integrations</span>
-            </a>
-
-        </div>
-
-        <a class="foundation" href="#workflow">
-            <strong>monday.com</strong><br>
-            OUR OPERATIONAL FOUNDATION
-        </a>
-
-        <div id="brandDescription"
-             class="brand-description"
-             aria-live="polite">
-            Select a brand above to discover how our shared
-            digital capabilities support its business.
-            Select a capability to explore its products.
-        </div>
-
-    </div>
-
-</section>
-
-<!-- OUR BRANDS -->
-
-<section id="brands">
-
-    <div class="eyebrow">01 / Our Ecosystem</div>
-
-    <h2>Four brands.<br>One connected digital foundation.</h2>
-
-    <p class="intro">
-        Every brand has its own identity, audience and business
-        objectives. Our shared digital team provides the
-        technology, expertise and execution that help each
-        brand achieve them.
-    </p>
-
-    <div class="grid">
-
-        <article class="card brand-card">
-            <div class="brand-number">01</div>
-            <h3>Atlanta Falcons</h3>
-            <p>
-                Connecting Falcons fans to the team through
-                digital experiences that support engagement,
-                membership and revenue throughout the year.
-            </p>
-            <ul>
-                <li>Website and mobile app experiences</li>
-                <li>Season ticket member communications</li>
-                <li>Ticketing and retail campaigns</li>
-                <li>Uniform and schedule reveals</li>
-                <li>Gameday information</li>
-                <li>Lifecycle marketing</li>
-                <li>Corporate partnership activations</li>
-            </ul>
-        </article>
-
-        <article class="card brand-card">
-            <div class="brand-number">02</div>
-            <h3>Atlanta United</h3>
-            <p>
-                Building connected experiences for supporters
-                throughout the MLS season and beyond.
-            </p>
-            <ul>
-                <li>Website and mobile app</li>
-                <li>Matchday experiences</li>
-                <li>Ticketing and member benefits</li>
-                <li>Kit and schedule launches</li>
-                <li>Youth soccer initiatives</li>
-                <li>Pitch Report communications</li>
-                <li>Fan engagement campaigns</li>
-            </ul>
-        </article>
-
-        <article class="card brand-card">
-            <div class="brand-number">03</div>
-            <h3>Mercedes-Benz Stadium</h3>
-            <p>
-                Making every stage of the stadium visit easier,
-                more informative and more connected.
-            </p>
-            <ul>
-                <li>Stadium website</li>
-                <li>Digital wayfinding</li>
-                <li>Ask Arthur AI assistant</li>
-                <li>Concerts and special events</li>
-                <li>Know Before You Go communications</li>
-                <li>Presale campaigns</li>
-                <li>Venue information and integrations</li>
-            </ul>
-        </article>
-
-        <article class="card brand-card">
-            <div class="brand-number">04</div>
-            <h3>Atlanta City FC</h3>
-            <p>
-                Establishing a modern digital foundation
-                for Atlanta's professional women's soccer club.
-            </p>
-            <ul>
-                <li>Website development</li>
-                <li>Founding member acquisition</li>
-                <li>Fan database growth</li>
-                <li>Audience segmentation</li>
-                <li>Lifecycle journey development</li>
-                <li>Major announcement campaigns</li>
-                <li>Future mobile app planning</li>
-            </ul>
-        </article>
-
-    </div>
-
-</section>
-
-<!-- OUR PEOPLE -->
-
-<section id="team">
-
-    <div class="eyebrow">02 / Our People</div>
-
-    <h2>Meet the team.</h2>
-
-    <p class="intro">
-        A connected team of digital strategists, product
-        specialists, developers and lifecycle marketing
-        professionals supporting the entire AMBSE organization.
-    </p>
-
-    <div class="eyebrow">Digital Experience Leadership</div>
-
-    <div class="people-grid">
-
-        <article class="person">
-            <div class="avatar" aria-hidden="true">GU</div>
-            <h3>Greg Urbano</h3>
-            <p class="role">Senior Director, Digital Experience</p>
-            <p>
-                Digital strategy, innovation, technology
-                governance, product roadmaps, vendor strategy
-                and cross-brand alignment.
-            </p>
-        </article>
-
-        <article class="person">
-            <div class="avatar" aria-hidden="true">EB</div>
-            <h3>Emily Barnhill</h3>
-            <p class="role">Lifecycle Marketing &amp; Email</p>
-            <p>
-                Lifecycle marketing, Iterable operations,
-                email development, messaging execution
-                and automated fan communications.
-            </p>
-        </article>
-
-        <article class="person">
-            <div class="avatar" aria-hidden="true">RH</div>
-            <h3>Roshni Hariharan</h3>
-            <p class="role">Digital Products &amp; Platforms</p>
-            <p>
-                Websites, mobile applications, user experience,
-                digital products, platform integrations
-                and development.
-            </p>
-        </article>
-
-    </div>
-
-    <div class="team-groups">
-
-        <div class="team-group">
-
-            <div class="eyebrow">Emily Barnhill's Team</div>
-
-            <h3>Lifecycle Marketing &amp; Email</h3>
-
-            <p>
-                Personalized communications, technical
-                development and campaign execution.
-            </p>
-
-            <div class="people-grid">
-
-                <article class="person">
-                    <div class="avatar" aria-hidden="true">BC</div>
-                    <h3>Bryan Cabalceta</h3>
-                    <p class="role">Senior Email Developer</p>
-                    <p>
-                        Email development, technical execution,
-                        reusable production solutions and
-                        lifecycle platform capabilities.
-                    </p>
-                </article>
-
-                <article class="person">
-                    <div class="avatar" aria-hidden="true">AW</div>
-                    <h3>Amelie Willett</h3>
-                    <p class="role">HTML Email Developer</p>
-                    <p>
-                        Email development, responsive templates,
-                        campaign production and quality assurance.
-                    </p>
-                </article>
-
-                <article class="person">
-                    <div class="avatar" aria-hidden="true">IB</div>
-                    <h3>Isabella Bane</h3>
-                    <p class="role">HTML Email Developer</p>
-                    <p>
-                        Email production, development,
-                        testing and campaign support.
-                    </p>
-                </article>
-
-            </div>
-
-            <h4 class="spaced">Primary Responsibilities</h4>
-
-            <ul>
-                <li>Iterable platform operations</li>
-                <li>Email development and production</li>
-                <li>SMS and mobile messaging</li>
-                <li>Automated lifecycle journeys</li>
-                <li>Segmentation and personalization</li>
-                <li>Testing and quality assurance</li>
-                <li>Campaign deployment</li>
-            </ul>
-
-        </div>
-
-        <div class="team-group">
-
-            <div class="eyebrow">Roshni Hariharan's Team</div>
-
-            <h3>Digital Products &amp; Development</h3>
-
-            <p>
-                Building and evolving the digital products
-                our fans interact with every day.
-            </p>
-
-            <div class="people-grid">
-
-                <article class="person">
-                    <div class="avatar" aria-hidden="true">JG</div>
-                    <h3>Johnny Goulbourne</h3>
-                    <p class="role">Digital Experience Developer</p>
-                    <p>
-                        Front-end development, digital
-                        experiences, integrations and
-                        innovative web solutions.
-                    </p>
-                </article>
-
-            </div>
-
-            <h4 class="spaced">Primary Responsibilities</h4>
-
-            <ul>
-                <li>Website product management</li>
-                <li>Mobile application experiences</li>
-                <li>User experience and interface design</li>
-                <li>Front-end development</li>
-                <li>Platform integrations</li>
-                <li>Digital wayfinding</li>
-                <li>Product roadmaps</li>
-                <li>Development and quality assurance</li>
-            </ul>
-
-        </div>
-
-    </div>
-
-    <div class="seasonal">
-
-        <div>
-            <div class="eyebrow">Seasonal Support</div>
-            <h3>Digital Operations</h3>
-            <p>
-                Additional support for campaign execution,
-                operational needs and digital content.
-            </p>
-        </div>
-
-        <div class="seasonal-profile">
-
-            <div class="avatar" aria-hidden="true">RK</div>
-
-            <div>
-                <h4>Rosa Kim</h4>
-                <p class="role">
-                    Seasonal Digital Marketing Associate
-                </p>
-                <p>
-                    Supports digital operations, campaign
-                    execution, quality assurance and
-                    fan-facing digital content.
-                </p>
-            </div>
-
-        </div>
-
-    </div>
-
-    <div class="split spaced">
-
-        <article class="card">
-            <div class="badge">Our Responsibilities</div>
-            <h3>What we own</h3>
-            <p>
-                Digital product delivery, user experience,
-                development, lifecycle technology operations,
-                platform implementation, technical quality
-                and shared digital workflows.
-            </p>
-        </article>
-
-        <article class="card">
-            <div class="badge">Shared Responsibilities</div>
-            <h3>How we partner</h3>
-            <p>
-                Brand teams establish campaign direction.
-                Revenue marketing owns commercial strategy
-                and results. Data teams own enterprise data
-                and reporting. Digital connects the platforms,
-                experiences and execution that support
-                those objectives.
-            </p>
-        </article>
-
-    </div>
-
-</section>
-
-<!-- PRODUCTS -->
-
-<section id="products">
-
-    <div class="eyebrow">03 / Our Technology</div>
-
-    <h2>The products behind<br>every digital moment.</h2>
-
-    <p class="intro">
-        Explore the platforms we own, support or provide
-        strategic consultation on. Our flagship products
-        form the foundation of AMBSE's digital ecosystem.
-    </p>
-
-    <div class="controls">
-
-        <button type="button" class="filter"
-                data-filter="All" aria-pressed="true">
-            All Products
-        </button>
-
-        <button type="button" class="filter"
-                data-filter="Flagship" aria-pressed="false">
-            Flagship
-        </button>
-
-        <button type="button" class="filter"
-                data-filter="Own" aria-pressed="false">
-            Own
-        </button>
-
-        <button type="button" class="filter"
-                data-filter="Support" aria-pressed="false">
-            Support
-        </button>
-
-        <button type="button" class="filter"
-                data-filter="Consult" aria-pressed="false">
-            Consult
-        </button>
-
-        <input id="productSearch"
-               type="search"
-               placeholder="Search products or capabilities..."
-               aria-label="Search products">
-
-    </div>
-
-    <p id="productCount" class="small" aria-live="polite"></p>
-
-    <div id="productGrid" class="grid"></div>
-
-    <p id="noResults" hidden>
-        No matching products. Try another search.
-    </p>
-
-    <noscript>
-        <p>
-            Flagship products: Iterable, websites and CMS,
-            mobile applications, Rover, Mappedin and Ask Arthur.
-            Enable JavaScript for the interactive portfolio.
-        </p>
-    </noscript>
-
-    <p class="small spaced">
-        Ownership classifications describe our operational
-        relationship with each product rather than legal
-        or contractual ownership.
-    </p>
-
-</section>
-
-<!-- PROJECT MANAGEMENT -->
-
-<section id="workflow">
-
-    <div class="eyebrow">04 / Our Operating Model</div>
-
-    <h2>From business priority<br>to digital experience.</h2>
-
-    <p class="intro">
-        Our work moves through a coordinated delivery process
-        supported by monday.com. Every request has a purpose,
-        timeline, dependencies and appropriate stakeholders.
-        Select a stage to explore how it works.
-    </p>
-
-    <div id="workflowSteps" class="workflow"></div>
-
-    <div id="workflowDetail"
-         class="workflow-detail"
-         aria-live="polite">
-
-        <h3>Intake</h3>
-
-        <p>
-            Submit a request with business objectives,
-            delivery dates, audience and requirements.
-        </p>
-
-    </div>
-
-    <div class="subsection">
-
-        <div class="eyebrow">Powered by monday.com</div>
-
-        <h2>Visibility across the business.</h2>
-
-        <p class="intro">
-            monday.com provides the shared operational
-            foundation that helps our team manage multiple
-            brands, campaign schedules, concurrent projects,
-            creative dependencies and business deadlines.
-        </p>
-
-        <div class="split">
-
-            <article class="card">
-
-                <div class="badge">Project Management</div>
-
-                <h3>One connected operational system</h3>
-
-                <p>
-                    Requests are organized into actionable
-                    projects with dates, statuses, deliverables,
-                    owners and dependencies.
-                </p>
-
-                <ul>
-                    <li>Request intake captures business requirements.</li>
-                    <li>Brand-specific groups organize incoming work.</li>
-                    <li>Production statuses communicate progress.</li>
-                    <li>Subitems break campaigns into deliverables.</li>
-                    <li>Proofing and approval dates establish milestones.</li>
-                    <li>Calendars provide cross-brand visibility.</li>
-                </ul>
-
-                <div class="actions">
-
-                    <a class="button"
-                       href="https://ambse.monday.com/boards/5931510065"
-                       target="_blank" rel="noopener noreferrer">
-                        Email Production Board &#8599;
-                    </a>
-
-                    <a class="button secondary"
-                       href="https://ambse.monday.com/workspaces/13276040"
-                       target="_blank" rel="noopener noreferrer">
-                        Atlanta City Workspace &#8599;
-                    </a>
-
-                </div>
-
-            </article>
-
-            <article class="card">
-
-                <div class="eyebrow">Illustrative Workflow</div>
-
-                <h3>From request to deployment</h3>
-
-                <p class="small">
-                    Examples of work and statuses,
-                    not live project records.
-                </p>
-
-                <div class="board-row">
-                    <span>Campaign request</span>
-                    <span class="status">Received</span>
-                </div>
-
-                <div class="board-row">
-                    <span>Requirements review</span>
-                    <span class="status">In Triage</span>
-                </div>
-
-                <div class="board-row">
-                    <span>Creative and copy</span>
-                    <span class="status">Awaiting Assets</span>
-                </div>
-
-                <div class="board-row">
-                    <span>Email development</span>
-                    <span class="status">In Production</span>
-                </div>
-
-                <div class="board-row">
-                    <span>Stakeholder approval</span>
-                    <span class="status">In Proof</span>
-                </div>
-
-                <div class="board-row">
-                    <span>Approved campaign</span>
-                    <span class="status">Scheduled</span>
-                </div>
-
-                <div class="board-row">
-                    <span>Campaign execution</span>
-                    <span class="status complete">Deployed</span>
-                </div>
-
-            </article>
-
-        </div>
-
-    </div>
-
-    <!-- BOARD SNAPSHOT -->
-
-    <div class="subsection">
-
-        <div class="eyebrow">
-            Email Production Board / December 14, 2026
-        </div>
-
-        <h3>Production activity at a glance</h3>
-
-        <div class="stats-grid">
-
-            <div class="stat-card">
-                <div class="stat-number">2,569</div>
-                <p>Recorded Board Items</p>
-            </div>
-
-            <div class="stat-card">
-                <div class="stat-number">2,314</div>
-                <p>Marked Deployed</p>
-            </div>
-
-            <div class="stat-card">
-                <div class="stat-number">31</div>
-                <p>Awaiting Assets</p>
-            </div>
-
-            <div class="stat-card">
-                <div class="stat-number">9</div>
-                <p>In Proof</p>
-            </div>
-
-            <div class="stat-card">
-                <div class="stat-number">6</div>
-                <p>In Production</p>
-            </div>
-
-        </div>
-
-        <article class="card">
-
-            <h3>Historical deployment activity</h3>
-
-            <div class="progress"
-                 role="img"
-                 aria-label="Approximately 90 percent marked deployed">
-                <div class="progress-fill" style="width:90.1%"></div>
-            </div>
-
-            <p>
-                Approximately 90% of recorded board items
-                were marked deployed at the time of retrieval.
-            </p>
-
-            <p class="small">
-                These statistics represent a historical Email
-                Production Schedule board snapshot. They include
-                completed and cancelled work and do not represent
-                the entire digital team's current workload or
-                individual email send volume.
-            </p>
-
-        </article>
-
-    </div>
-
-    <!-- WORKLOAD -->
-
-    <div class="subsection">
-
-        <div class="eyebrow">Our Workload</div>
-
-        <h2>Run. Grow. Transform.</h2>
-
-        <p class="intro">
-            Our responsibilities extend beyond individual
-            requests. We maintain existing digital operations
-            while growing business opportunities and building
-            the next generation of digital experiences.
-        </p>
-
-        <div class="grid">
-
-            <article class="card workload-card">
-
-                <div class="workload-number">01</div>
-
-                <h3>Run the Business</h3>
-
-                <p>
-                    Keep our digital ecosystem operating
-                    reliably every day.
-                </p>
-
-                <ul>
-                    <li>Email production</li>
-                    <li>Website maintenance</li>
-                    <li>App content management</li>
-                    <li>Gameday communications</li>
-                    <li>Event information</li>
-                    <li>Quality assurance</li>
-                    <li>Platform reliability</li>
-                    <li>Vendor management</li>
-                </ul>
-
-            </article>
-
-            <article class="card workload-card">
-
-                <div class="workload-number">02</div>
-
-                <h3>Grow the Business</h3>
-
-                <p>
-                    Enable business growth through connected
-                    digital channels and experiences.
-                </p>
-
-                <ul>
-                    <li>Ticketing campaigns</li>
-                    <li>Retail opportunities</li>
-                    <li>Fan acquisition</li>
-                    <li>Database growth</li>
-                    <li>Membership retention</li>
-                    <li>Lifecycle journeys</li>
-                    <li>Personalization</li>
-                    <li>Partner activations</li>
-                </ul>
-
-            </article>
-
-            <article class="card workload-card">
-
-                <div class="workload-number">03</div>
-
-                <h3>Transform the Business</h3>
-
-                <p>
-                    Develop new capabilities that improve
-                    how AMBSE operates and engages fans.
-                </p>
-
-                <ul>
-                    <li>Artificial intelligence</li>
-                    <li>Marketing automation</li>
-                    <li>Mobile app evolution</li>
-                    <li>Digital wayfinding</li>
-                    <li>SEO, AEO and GEO</li>
-                    <li>Digital integrations</li>
-                    <li>Technology consolidation</li>
-                    <li>Operational efficiency</li>
-                </ul>
-
-            </article>
-
-        </div>
-
-        <p class="small spaced">
-            These are categories of work rather than measured
-            capacity allocations. Requests are prioritized based
-            on business impact, event deadlines, dependencies,
-            readiness and available team capacity.
-        </p>
-
-    </div>
-
-</section>
-
-<!-- IMPACT -->
-
-<section id="impact">
-
-    <div class="eyebrow">05 / Innovation in Action</div>
-
-    <h2>Building what comes next.</h2>
-
-    <p class="intro">
-        Our work extends beyond maintaining digital channels.
-        We create new capabilities that change how our fans
-        experience our brands.
-    </p>
-
-    <div class="grid">
-
-        <article class="card case-study">
-            <div class="badge">Marketing Transformation</div>
-            <h3>Iterable Migration</h3>
-            <p>
-                Establishing a unified lifecycle marketing
-                foundation that enables more personalized,
-                automated and connected fan communications
-                across email, SMS and mobile experiences.
-            </p>
-            <p class="small">
-                Lifecycle / Automation / Personalization
-            </p>
-        </article>
-
-        <article class="card case-study">
-            <div class="badge">New Brand Launch</div>
-            <h3>Atlanta City FC</h3>
-            <p>
-                Building the digital foundation for a new
-                professional sports brand, including website
-                experiences, lead acquisition, founding
-                member campaigns and lifecycle marketing.
-            </p>
-            <p class="small">
-                Development / Acquisition / Brand Launch
-            </p>
-        </article>
-
-        <article class="card case-study">
-            <div class="badge">Digital Innovation</div>
-            <h3>Interactive Stadium Map</h3>
-            <p>
-                Bringing interactive digital wayfinding
-                to Mercedes-Benz Stadium, helping guests
-                discover concessions, amenities and
-                destinations throughout the venue.
-            </p>
-            <p class="small">
-                Mappedin / Wayfinding / Venue Experience
-            </p>
-        </article>
-
-        <article class="card case-study">
-            <div class="badge">Artificial Intelligence</div>
-            <h3>Ask Arthur</h3>
-            <p>
-                Helping guests find relevant stadium information
-                through conversational AI while using fan
-                questions to identify opportunities to
-                improve digital content.
-            </p>
-            <p class="small">
-                AI / Fan Assistance / Content Intelligence
-            </p>
-        </article>
-
-    </div>
-
-</section>
-
-<!-- REQUEST CENTER -->
-
-<section id="requests">
-
-    <div class="eyebrow">06 / Partner With Us</div>
-
-    <h2>Let's build something together.</h2>
-
-    <p class="intro">
-        Bring us into the conversation early. The more context
-        we have about your business objectives, audience,
-        timeline and requirements, the better we can
-        support your initiative.
-    </p>
-
-    <div class="grid">
-
-        <article class="card request-card">
-
-            <div class="badge">Digital Products</div>
-
-            <h3>Digital Request</h3>
-
-            <p>
-                Website updates, landing pages, mobile app
-                experiences, digital development, QR codes,
-                integrations and other fan-facing digital needs.
-            </p>
-
-            <a class="button"
-               href="https://forms.monday.com/forms/c7359be1211921d5baada5f64aadf8b0?r=use1"
-               target="_blank" rel="noopener noreferrer">
-                Submit Digital Request &#8599;
-            </a>
-
-        </article>
-
-        <article class="card request-card">
-
-            <div class="badge">Lifecycle Marketing</div>
-
-            <h3>Email and Messaging</h3>
-
-            <p>
-                Email campaigns, recurring communications,
-                automated journeys and messaging coordination.
-                Allow at least four business days for
-                standard email requests.
-            </p>
-
-            <a class="button"
-               href="https://ambse.formstack.com/forms/2025_email_request_form"
-               target="_blank" rel="noopener noreferrer">
-                Submit Email Request &#8599;
-            </a>
-
-            <p class="small" style="margin-top:12px">
-                Use the existing request form until the
-                replacement intake process is formally launched.
-            </p>
-
-        </article>
-
-        <article class="card request-card">
-
-            <div class="badge">Creative Partnership</div>
-
-            <h3>Creative Assets</h3>
-
-            <p>
-                Coordinate campaign creative, graphics,
-                photography and supporting assets in
-                parallel with your digital request.
-            </p>
-
-            <a class="button secondary"
-               href="https://ambse.formstack.com/forms/creative_request_form"
-               target="_blank" rel="noopener noreferrer">
-                Creative Request &#8599;
-            </a>
-
-            <a class="button secondary"
-               href="https://ambse.formstack.com/forms/photo_request_form"
-               target="_blank" rel="noopener noreferrer">
-                Photography Request &#8599;
-            </a>
-
-        </article>
-
-    </div>
-
-    <div class="split spaced">
-
-        <article class="card">
-
-            <h3>Before you submit</h3>
-
-            <p>
-                Use this interactive checklist to make sure
-                your request is ready for our team.
-            </p>
-
-            <div class="checklist" id="checklist">
-
-                <label>
-                    <input type="checkbox">
-                    Business objective and applicable brand
-                </label>
-
-                <label>
-                    <input type="checkbox">
-                    Target audience and desired channel
-                </label>
-
-                <label>
-                    <input type="checkbox">
-                    Launch date and business rationale
-                </label>
-
-                <label>
-                    <input type="checkbox">
-                    Final copy or expected delivery date
-                </label>
-
-                <label>
-                    <input type="checkbox">
-                    Creative assets or expected delivery date
-                </label>
-
-                <label>
-                    <input type="checkbox">
-                    Destination URLs and tracking requirements
-                </label>
-
-                <label>
-                    <input type="checkbox">
-                    Business owner and final approver
-                </label>
-
-            </div>
-
-            <div class="progress">
-                <div class="progress-fill"
-                     id="checklistFill"
-                     style="width:0%"></div>
-            </div>
-
-            <strong id="checklistProgress" aria-live="polite">
-                0 of 7 requirements ready
-            </strong>
-
-            <p class="small spaced">
-                This checklist is for preparation only.
-                It does not submit a request.
-            </p>
-
-            <button class="button secondary"
-                    type="button" id="resetChecklist">
-                Reset Checklist
-            </button>
-
-        </article>
-
-        <article class="card">
-
-            <h3>Frequently asked questions</h3>
-
-            <details>
-                <summary>
-                    When should I involve the digital team?
-                </summary>
-                <p>
-                    As early as possible in campaign planning.
-                    Early visibility helps us recommend the
-                    right channels, technologies and approaches.
-                </p>
-            </details>
-
-            <details>
-                <summary>
-                    Can I submit a request through Teams?
-                </summary>
-                <p>
-                    Teams is great for conversation and
-                    collaboration. Formal requests should
-                    still go through the appropriate request
-                    form so they can be tracked and prioritized.
-                </p>
-            </details>
-
-            <details>
-                <summary>
-                    What happens if my request is urgent?
-                </summary>
-                <p>
-                    Submit the request and explain the
-                    business reason for the deadline.
-                    Notify the appropriate digital lead
-                    and ensure assets and approvals are ready.
-                </p>
-            </details>
-
-            <details>
-                <summary>
-                    Does digital own campaign strategy?
-                </summary>
-                <p>
-                    Digital partners with brand and revenue
-                    teams to recommend solutions and execute
-                    connected experiences. Business objectives,
-                    commercial strategy and campaign direction
-                    remain with their respective owners.
-                </p>
-            </details>
-
-            <details>
-                <summary>
-                    Can we use SMS for traffic updates?
-                </summary>
-                <p>
-                    Traffic and construction updates should
-                    be communicated through Know Before You Go
-                    emails rather than SMS, MMS or app push.
-                </p>
-            </details>
-
-            <details>
-                <summary>
-                    Does submitting a request guarantee a date?
-                </summary>
-                <p>
-                    No. Delivery dates depend on scope,
-                    business priorities, available capacity,
-                    dependencies and asset readiness.
-                </p>
-            </details>
-
-            <details>
-                <summary>
-                    What if my request changes after submission?
-                </summary>
-                <p>
-                    Reference the existing monday.com item.
-                    Substantial changes to scope, audience,
-                    assets or timing may require the project
-                    to be reprioritized.
-                </p>
-            </details>
-
-        </article>
-
-    </div>
-
-</section>
-
-</main>
-
-<!-- FOOTER -->
-
-<footer>
-
-    <div class="container">
-
-        <div class="split">
-
-            <div>
-                <div class="footer-brand">
-                    AMBSE DIGITAL EXPERIENCE
-                </div>
-
-                <p>
-                    Connecting brands. Empowering associates.
-                    Improving digital experiences.
-                </p>
-
-                <p>
-                    Internal resource for Atlanta Falcons,
-                    Atlanta United, Mercedes-Benz Stadium
-                    and Atlanta City FC associates.
-                </p>
-            </div>
-
-            <div>
-                <div class="eyebrow">Quick Links</div>
-                <p><a href="#team">Meet Our Team</a></p>
-                <p><a href="#products">Product Portfolio</a></p>
-                <p><a href="#workflow">Our Operating Model</a></p>
-                <p><a href="#requests">Submit a Request</a></p>
-            </div>
-
-        </div>
-
-        <p class="small spaced">
-            Content snapshot: December 14, 2026.
-            Board metrics are historical snapshots, not live data.
-            Review team assignments, product ownership
-            classifications and request links before publication.
-        </p>
-
-        <details>
-            <summary>Maintaining this website</summary>
-            <p>
-                Product information, workflow descriptions
-                and brand-specific messaging are maintained
-                in the JavaScript data arrays below.
-                Update team information, request links and
-                statistics as needed.
-            </p>
-            <p>
-                Intended for access-controlled internal hosting.
-                Never include API credentials, authentication
-                tokens or sensitive fan data in client-side code.
-            </p>
-            <p>
-                Color reference: Mercedes-Benz Stadium
-                Brand Identity Playbook, 2023.
-            </p>
-        </details>
-
-    </div>
-
-</footer>
-
-<!-- JAVASCRIPT -->
 
 <script>
+
 (function () {
+
     "use strict";
 
-    /* PRODUCT DATABASE */
+    function upgradePresentation() {
 
-    const products = [
-        [
-            "Iterable",
-            "Own",
-            "Flagship",
-            "Lifecycle Marketing",
-            "Our core lifecycle marketing platform for email, SMS, MMS, mobile messaging, audience activation, segmentation, personalization and automated fan journeys.",
-            "Lifecycle marketing",
-            "Conversion, retention, engagement and deliverability"
-        ],
-        [
-            "Websites & CMS",
-            "Own",
-            "Flagship",
-            "Digital Products",
-            "Management and development of our brand websites, responsive landing pages, content management systems, acquisition forms, digital integrations and user experiences.",
-            "Digital products and development",
-            "Conversion, usability, reliability and accessibility"
-        ],
-        [
-            "Mobile Applications",
-            "Own",
-            "Flagship",
-            "Digital Products",
-            "Fan-facing mobile experiences that connect ticketing, content, member benefits, gameday utility and year-round engagement. Includes FanReach platform coordination and future app development.",
-            "Digital products and platforms",
-            "Adoption, engagement and ticketing activity"
-        ],
-        [
-            "Rover",
-            "Own",
-            "Flagship",
-            "Mobile Experience",
-            "Flexible in-app experiences supporting personalized content, interactive campaigns, contextual engagement and streamlined fan journeys.",
-            "Digital products and platforms",
-            "Engagement, interaction and conversion"
-        ],
-        [
-            "Mappedin",
-            "Own",
-            "Flagship",
-            "Digital Wayfinding",
-            "Interactive stadium mapping that helps guests discover destinations, concessions, amenities and routes throughout Mercedes-Benz Stadium.",
-            "Digital products and venue operations",
-            "Map engagement, route starts and location accuracy"
-        ],
-        [
-            "Ask Arthur",
-            "Own",
-            "Flagship",
-            "Artificial Intelligence",
-            "Conversational AI supporting stadium guests with relevant information while identifying opportunities to improve our digital knowledge and content.",
-            "Digital experience",
-            "Answer usefulness, resolution and content accuracy"
-        ],
-        [
-            "monday.com",
-            "Support",
-            "Core Enabler",
-            "Project Management",
-            "Our shared operational platform for managing requests, projects, campaign calendars, workflow statuses, approvals, dependencies and business priorities.",
-            "Digital operations",
-            "Project visibility, cycle time and on-time delivery"
-        ],
-        [
-            "Digioh & Formstack",
-            "Support",
-            "Core Enabler",
-            "Fan Acquisition",
-            "Digital forms and acquisition experiences that support fan database growth, campaign lead capture, business requests and integrations.",
-            "Digital products, lifecycle and data",
-            "Form completion and valid opt-ins"
-        ],
-        [
-            "Figma",
-            "Own",
-            "Delivery Toolkit",
-            "Design",
-            "Collaborative interface design, digital prototyping, responsive experience planning and design system development.",
-            "Digital products",
-            "Design readiness and usability"
-        ],
-        [
-            "Litmus & Ziflow",
-            "Support",
-            "Delivery Toolkit",
-            "Quality Assurance",
-            "Email rendering, digital proofing, version control, stakeholder reviews and quality assurance before campaign deployment.",
-            "Lifecycle marketing and creative",
-            "Production quality and approval efficiency"
-        ],
-        [
-            "Ticketmaster & Archtics",
-            "Support",
-            "Integration",
-            "Ticketing",
-            "Support for integrated ticket purchase, account management, ticket access and member experiences across websites and mobile applications.",
-            "Digital products, ticketing and IT",
-            "Successful ticket actions and user experience"
-        ],
-        [
-            "CDP, CRM & Analytics",
-            "Support",
-            "Integration",
-            "Data Enablement",
-            "Audience activation, tracking implementation, platform integrations and reporting enablement in partnership with enterprise data teams.",
-            "Digital, lifecycle and data",
-            "Data quality and conversion measurement"
-        ],
-        [
-            "Tradable Bits",
-            "Support",
-            "Partner Activation",
-            "Fan Engagement",
-            "Interactive fan engagement campaigns, partner activations, contests and data acquisition opportunities.",
-            "Digital and corporate partnerships",
-            "Participation and lead acquisition"
-        ],
-        [
-            "SEO / AEO / GEO",
-            "Consult",
-            "Strategic Capability",
-            "Digital Discovery",
-            "Technical discoverability, search optimization, structured content and readiness for AI-powered answer engines across the AMBSE ecosystem.",
-            "Digital experience and content",
-            "Search visibility and answer accuracy"
-        ],
-        [
-            "AI & Automation",
-            "Consult",
-            "Strategic Capability",
-            "Innovation",
-            "Practical application of artificial intelligence and automated workflows to improve fan experiences, associate productivity and marketing execution.",
-            "Digital experience, IT and business teams",
-            "Time savings, quality and business impact"
-        ],
-        [
-            "Paid Media Experiences",
-            "Support",
-            "Integration",
-            "Revenue Enablement",
-            "Campaign landing pages, conversion tracking, digital experiences and supporting integrations in partnership with performance and revenue marketing.",
-            "Digital products, marketing and data",
-            "Conversion and campaign effectiveness"
-        ]
-    ];
+        /* REMOVE PRODUCTION ACTIVITY SECTION */
 
-    function makeElement(tag, className, text) {
-        const element = document.createElement(tag);
-        if (className) element.className = className;
-        if (text !== undefined) element.textContent = text;
-        return element;
-    }
+        document.querySelectorAll("#workflow h3")
+            .forEach(function (heading) {
 
-    const productGrid = document.getElementById("productGrid");
-    const searchInput = document.getElementById("productSearch");
-    const productCount = document.getElementById("productCount");
-    const noResults = document.getElementById("noResults");
-    const filters = document.querySelectorAll(".filter");
+                const title =
+                    heading.textContent.trim().toLowerCase();
 
-    let activeFilter = "All";
+                if (title === "production activity at a glance") {
 
-    function renderProducts() {
-        const query = searchInput.value.trim().toLowerCase();
+                    const subsection =
+                        heading.closest(".subsection");
 
-        productGrid.replaceChildren();
+                    if (subsection) {
+                        subsection.remove();
+                    }
 
-        const filtered = products.filter(function (product) {
-            const matchesFilter =
-                activeFilter === "All" ||
-                product[1] === activeFilter ||
-                product[2] === activeFilter;
+                }
 
-            const matchesSearch =
-                product.join(" ").toLowerCase().includes(query);
-
-            return matchesFilter && matchesSearch;
-        });
-
-        filtered.forEach(function (product) {
-            const card = makeElement(
-                "article",
-                "card product-card"
-            );
-
-            if (product[2] === "Flagship") {
-                card.classList.add("flagship");
-            }
-
-            const number = products.indexOf(product) + 1;
-
-            card.appendChild(makeElement(
-                "div",
-                "product-number",
-                String(number).padStart(2, "0")
-            ));
-
-            card.appendChild(makeElement(
-                "div",
-                "badge",
-                product[1] + " / " + product[2]
-            ));
-
-            card.appendChild(makeElement(
-                "h3",
-                "",
-                product[0]
-            ));
-
-            card.appendChild(makeElement(
-                "p",
-                "",
-                product[4]
-            ));
-
-            const meta = makeElement("div", "product-meta");
-
-            meta.appendChild(makeElement(
-                "p", "", "Category: " + product[3]
-            ));
-
-            meta.appendChild(makeElement(
-                "p", "", "Contact: " + product[5]
-            ));
-
-            meta.appendChild(makeElement(
-                "p", "", "Success measures: " + product[6]
-            ));
-
-            card.appendChild(meta);
-            productGrid.appendChild(card);
-        });
-
-        productCount.textContent =
-            "Showing " + filtered.length +
-            " of " + products.length + " products";
-
-        noResults.hidden = filtered.length > 0;
-    }
-
-    function setFilter(filter) {
-        activeFilter = filter;
-
-        filters.forEach(function (button) {
-            button.setAttribute(
-                "aria-pressed",
-                String(button.dataset.filter === filter)
-            );
-        });
-
-        renderProducts();
-    }
-
-    filters.forEach(function (button) {
-        button.addEventListener("click", function () {
-            setFilter(button.dataset.filter);
-        });
-    });
-
-    searchInput.addEventListener("input", renderProducts);
-
-    document.querySelectorAll("[data-search]")
-        .forEach(function (link) {
-            link.addEventListener("click", function () {
-                searchInput.value = link.dataset.search;
-                setFilter("All");
-            });
-        });
-
-    renderProducts();
-
-    /* INTERACTIVE BRAND ARCHITECTURE */
-
-    const brandSupport = {
-        falcons:
-            "ATLANTA FALCONS: Season ticket member experiences, mobile engagement, ticketing, retail, gameday communications, sponsorship activations and lifecycle marketing.",
-        united:
-            "ATLANTA UNITED: Matchday experiences, supporter engagement, membership benefits, ticketing, youth soccer, mobile experiences and personalized supporter communications.",
-        mbs:
-            "MERCEDES-BENZ STADIUM: Venue websites, event communications, interactive mapping, Ask Arthur, visitor information, presales and connected stadium experiences.",
-        city:
-            "ATLANTA CITY FC: Digital brand foundation, founding-member acquisition, segmentation, website development, fan database growth and automated lifecycle journeys."
-    };
-
-    const brandButtons =
-        document.querySelectorAll(".brand-selector");
-
-    brandButtons.forEach(function (button) {
-        button.addEventListener("click", function () {
-
-            brandButtons.forEach(function (item) {
-                item.setAttribute(
-                    "aria-pressed",
-                    String(item === button)
-                );
             });
 
-            document.getElementById("brandDescription")
-                .textContent = brandSupport[button.dataset.brand];
-        });
-    });
+        /* ADDITIONAL REMOVAL FOR PREVIOUS VERSION */
 
-    /* PROJECT WORKFLOW */
+        document.querySelectorAll("#workflow .stats-grid")
+            .forEach(function (stats) {
 
-    const workflow = [
-        [
-            "Intake",
-            "The requesting stakeholder submits a digital or email request with the business objective, applicable brand, desired launch date, audience, creative requirements and appropriate approvers.",
-            "A documented request with the information needed to evaluate scope and timing."
-        ],
-        [
-            "Triage",
-            "The digital team reviews the request, clarifies requirements, evaluates business impact and dependencies, and determines the appropriate delivery approach based on available capacity.",
-            "A scoped request with a defined delivery approach and identified dependencies."
-        ],
-        [
-            "Planning",
-            "The project is organized in monday.com with relevant dates, milestones, deliverables, stakeholder responsibilities and dependencies. Missing information and creative requirements are identified.",
-            "A tracked project with milestones, responsibilities and delivery requirements."
-        ],
-        [
-            "Development",
-            "The team develops the website, mobile app experience, email, automated journey or other digital solution. Required integrations, templates and platform configurations are coordinated.",
-            "A working digital experience or campaign ready for review and testing."
-        ],
-        [
-            "Proof & QA",
-            "The experience is tested across applicable devices, channels and audiences. Links, creative, copy, dates, tracking, accessibility and personalization are reviewed before launch.",
-            "A reviewed and tested deliverable with identified issues resolved or documented."
-        ],
-        [
-            "Approval",
-            "Business stakeholders review the experience and provide approval. Required changes are incorporated, and applicable legal, IT or data approvals are confirmed.",
-            "An approved digital experience or campaign ready for deployment."
-        ],
-        [
-            "Launch",
-            "The experience is published, deployed or scheduled. Production functionality is validated, the monday.com project is updated and completion is communicated.",
-            "A deployed experience with production validation and an updated project record."
-        ],
-        [
-            "Learn",
-            "Performance is reviewed against agreed business objectives. Insights are shared with relevant stakeholders and opportunities for future optimization are identified.",
-            "Documented insights and opportunities to improve future experiences."
-        ]
-    ];
+                const parent = stats.parentElement;
 
-    const workflowSteps =
-        document.getElementById("workflowSteps");
+                if (
+                    parent &&
+                    parent !== document.getElementById("workflow") &&
+                    parent.textContent.includes(
+                        "Historical deployment activity"
+                    )
+                ) {
+                    parent.remove();
+                }
 
-    const workflowDetail =
-        document.getElementById("workflowDetail");
-
-    function selectWorkflow(index) {
-        const step = workflow[index];
-
-        workflowDetail.replaceChildren();
-
-        workflowDetail.appendChild(makeElement(
-            "div",
-            "eyebrow",
-            "Stage " + (index + 1) + " of " + workflow.length
-        ));
-
-        workflowDetail.appendChild(makeElement(
-            "h3", "", step[0]
-        ));
-
-        workflowDetail.appendChild(makeElement(
-            "p", "", step[1]
-        ));
-
-        workflowDetail.appendChild(makeElement(
-            "div",
-            "workflow-outcome",
-            "Outcome: " + step[2]
-        ));
-
-        Array.from(workflowSteps.children)
-            .forEach(function (button, buttonIndex) {
-                button.setAttribute(
-                    "aria-pressed",
-                    String(buttonIndex === index)
-                );
             });
-    }
 
-    workflow.forEach(function (step, index) {
-        const button = makeElement("button");
+        /* MOVE WORKLOAD INTO ITS OWN FEATURE SECTION */
 
-        button.type = "button";
+        const workflowSection =
+            document.getElementById("workflow");
 
-        button.appendChild(makeElement(
-            "span",
-            "",
-            String(index + 1).padStart(2, "0")
-        ));
+        if (workflowSection) {
 
-        button.appendChild(
-            document.createTextNode(step[0])
-        );
+            const workloadHeading =
+                Array.from(
+                    workflowSection.querySelectorAll("h2")
+                ).find(function (heading) {
 
-        button.addEventListener("click", function () {
-            selectWorkflow(index);
-        });
+                    return heading.textContent
+                        .trim()
+                        .toLowerCase()
+                        .includes("run. grow. transform.");
 
-        workflowSteps.appendChild(button);
-    });
-
-    selectWorkflow(0);
-
-    /* REQUEST CHECKLIST */
-
-    const checklist = document.getElementById("checklist");
-
-    function updateChecklist() {
-
-        const total =
-            checklist.querySelectorAll("input").length;
-
-        const completed =
-            checklist.querySelectorAll("input:checked").length;
-
-        const progress =
-            total > 0 ? completed / total * 100 : 0;
-
-        document.getElementById("checklistFill")
-            .style.width = progress + "%";
-
-        document.getElementById("checklistProgress")
-            .textContent = completed === total
-                ? "All requirements ready!"
-                : completed + " of " + total +
-                  " requirements ready";
-    }
-
-    checklist.addEventListener("change", updateChecklist);
-
-    document.getElementById("resetChecklist")
-        .addEventListener("click", function () {
-            checklist.querySelectorAll("input")
-                .forEach(function (input) {
-                    input.checked = false;
                 });
 
-            updateChecklist();
-        });
+            if (workloadHeading) {
 
-    updateChecklist();
+                const workloadBlock =
+                    workloadHeading.closest(".subsection") ||
+                    workloadHeading.parentElement;
+
+                if (
+                    workloadBlock &&
+                    workloadBlock !== workflowSection
+                ) {
+
+                    const workloadSection =
+                        document.createElement("section");
+
+                    workloadSection.id = "workload";
+
+                    workloadSection.className =
+                        "workload-feature";
+
+                    while (workloadBlock.firstChild) {
+
+                        workloadSection.appendChild(
+                            workloadBlock.firstChild
+                        );
+
+                    }
+
+                    workloadBlock.remove();
+
+                    workflowSection.after(workloadSection);
+
+                }
+
+            }
+
+        }
+
+        /* AVOID DUPLICATE CONTROLS */
+
+        if (
+            document.getElementById("presentationControls")
+        ) {
+            return;
+        }
+
+        /* CREATE READING PROGRESS BAR */
+
+        const readingProgress =
+            document.createElement("div");
+
+        readingProgress.id = "readingProgress";
+
+        readingProgress.setAttribute(
+            "aria-hidden",
+            "true"
+        );
+
+        document.body.appendChild(readingProgress);
+
+        /* CREATE PRESENTATION CONTROLS */
+
+        const controls =
+            document.createElement("div");
+
+        controls.id = "presentationControls";
+
+        controls.setAttribute(
+            "aria-label",
+            "Presentation controls"
+        );
+
+        controls.innerHTML = `
+            <button type="button"
+                    id="presentationPrevious"
+                    aria-label="Previous section">
+                &#8592;
+            </button>
+
+            <span id="presentationCounter"
+                  aria-live="polite">
+                1 / 8
+            </span>
+
+            <span id="presentationSection">
+                Overview
+            </span>
+
+            <button type="button"
+                    id="presentationNext"
+                    aria-label="Next section">
+                &#8594;
+            </button>
+
+            <button type="button"
+                    id="presentationToggle"
+                    aria-pressed="false">
+                Present
+            </button>
+        `;
+
+        document.body.appendChild(controls);
+
+        const sections = Array.from(
+            document.querySelectorAll("main > section")
+        );
+
+        const sectionNames = {
+
+            home: "Overview",
+            brands: "Our Brands",
+            team: "Our People",
+            products: "Our Products",
+            workflow: "How We Work",
+            workload: "Our Workload",
+            impact: "Our Impact",
+            requests: "Request Center"
+
+        };
+
+        let currentSection = 0;
+
+        const previousButton =
+            document.getElementById(
+                "presentationPrevious"
+            );
+
+        const nextButton =
+            document.getElementById(
+                "presentationNext"
+            );
+
+        const counter =
+            document.getElementById(
+                "presentationCounter"
+            );
+
+        const sectionLabel =
+            document.getElementById(
+                "presentationSection"
+            );
+
+        const toggleButton =
+            document.getElementById(
+                "presentationToggle"
+            );
+
+        const reduceMotion =
+            window.matchMedia(
+                "(prefers-reduced-motion: reduce)"
+            ).matches;
+
+        function updateControls() {
+
+            if (!sections.length) return;
+
+            counter.textContent =
+                (currentSection + 1) +
+                " / " +
+                sections.length;
+
+            sectionLabel.textContent =
+                sectionNames[
+                    sections[currentSection].id
+                ] || "Digital Experience";
+
+            previousButton.disabled =
+                currentSection === 0;
+
+            nextButton.disabled =
+                currentSection === sections.length - 1;
+
+        }
+
+        function navigateTo(index) {
+
+            if (!sections.length) return;
+
+            currentSection = Math.max(
+                0,
+                Math.min(index, sections.length - 1)
+            );
+
+            sections[currentSection].scrollIntoView({
+
+                behavior: reduceMotion ? "auto" : "smooth",
+
+                block: "start"
+
+            });
+
+            updateControls();
+
+        }
+
+        function updateScrollPosition() {
+
+            const scrollHeight =
+                document.documentElement.scrollHeight -
+                window.innerHeight;
+
+            const percentage =
+                scrollHeight > 0
+                    ? window.scrollY / scrollHeight * 100
+                    : 0;
+
+            readingProgress.style.width =
+                Math.max(
+                    0,
+                    Math.min(100, percentage)
+                ) + "%";
+
+            const windowMarker =
+                window.innerHeight * .35;
+
+            let visibleSection = 0;
+
+            sections.forEach(function (section, index) {
+
+                if (
+                    section.getBoundingClientRect().top
+                    <= windowMarker
+                ) {
+                    visibleSection = index;
+                }
+
+            });
+
+            currentSection = visibleSection;
+
+            updateControls();
+
+        }
+
+        previousButton.addEventListener(
+            "click",
+            function () {
+                navigateTo(currentSection - 1);
+            }
+        );
+
+        nextButton.addEventListener(
+            "click",
+            function () {
+                navigateTo(currentSection + 1);
+            }
+        );
+
+        function setPresentationMode(active) {
+
+            document.body.classList.toggle(
+                "presentation-mode",
+                active
+            );
+
+            toggleButton.classList.toggle(
+                "mode-active",
+                active
+            );
+
+            toggleButton.setAttribute(
+                "aria-pressed",
+                String(active)
+            );
+
+            toggleButton.textContent =
+                active ? "Exit" : "Present";
+
+        }
+
+        toggleButton.addEventListener(
+            "click",
+            async function () {
+
+                const isActive =
+                    document.body.classList.contains(
+                        "presentation-mode"
+                    );
+
+                if (isActive) {
+
+                    setPresentationMode(false);
+
+                    if (
+                        document.fullscreenElement &&
+                        document.exitFullscreen
+                    ) {
+
+                        try {
+                            await document.exitFullscreen();
+                        } catch (error) {
+                            console.log(
+                                "Fullscreen exit unavailable."
+                            );
+                        }
+
+                    }
+
+                } else {
+
+                    setPresentationMode(true);
+
+                    if (
+                        document.documentElement
+                            .requestFullscreen
+                    ) {
+
+                        try {
+
+                            await document.documentElement
+                                .requestFullscreen();
+
+                        } catch (error) {
+
+                            console.log(
+                                "Using presentation layout " +
+                                "without browser fullscreen."
+                            );
+
+                        }
+
+                    }
+
+                }
+
+                navigateTo(currentSection);
+
+            }
+        );
+
+        document.addEventListener(
+            "fullscreenchange",
+            function () {
+
+                if (!document.fullscreenElement) {
+                    setPresentationMode(false);
+                }
+
+            }
+        );
+
+        document.addEventListener(
+            "keydown",
+            function (event) {
+
+                const target = event.target;
+
+                if (
+                    target &&
+                    (
+                        target.matches(
+                            "input, textarea, select, button"
+                        ) ||
+                        target.isContentEditable
+                    )
+                ) {
+                    return;
+                }
+
+                const isPresenting =
+                    document.body.classList.contains(
+                        "presentation-mode"
+                    );
+
+                if (!isPresenting) return;
+
+                if (
+                    event.key === "ArrowRight" ||
+                    event.key === "PageDown"
+                ) {
+
+                    event.preventDefault();
+
+                    navigateTo(currentSection + 1);
+
+                }
+
+                if (
+                    event.key === "ArrowLeft" ||
+                    event.key === "PageUp"
+                ) {
+
+                    event.preventDefault();
+
+                    navigateTo(currentSection - 1);
+
+                }
+
+                if (event.key === "Home") {
+
+                    event.preventDefault();
+
+                    navigateTo(0);
+
+                }
+
+                if (event.key === "End") {
+
+                    event.preventDefault();
+
+                    navigateTo(sections.length - 1);
+
+                }
+
+                if (event.key === "Escape") {
+
+                    setPresentationMode(false);
+
+                }
+
+            }
+        );
+
+        let scrollScheduled = false;
+
+        window.addEventListener(
+            "scroll",
+            function () {
+
+                if (!scrollScheduled) {
+
+                    scrollScheduled = true;
+
+                    window.requestAnimationFrame(
+                        function () {
+
+                            updateScrollPosition();
+
+                            scrollScheduled = false;
+
+                        }
+                    );
+
+                }
+
+            },
+            { passive: true }
+        );
+
+        window.addEventListener(
+            "resize",
+            updateScrollPosition
+        );
+
+        /* ADD WORKLOAD NAVIGATION LINK */
+
+        const nav =
+            document.querySelector("header nav");
+
+        if (
+            nav &&
+            document.getElementById("workload") &&
+            !nav.querySelector('a[href="#workload"]')
+        ) {
+
+            const workloadLink =
+                document.createElement("a");
+
+            workloadLink.href = "#workload";
+
+            workloadLink.textContent = "Our Workload";
+
+            const impactLink =
+                nav.querySelector('a[href="#impact"]');
+
+            if (impactLink) {
+
+                nav.insertBefore(
+                    workloadLink,
+                    impactLink
+                );
+
+            } else {
+
+                nav.appendChild(workloadLink);
+
+            }
+
+        }
+
+        updateScrollPosition();
+
+    }
+
+    if (document.readyState === "loading") {
+
+        document.addEventListener(
+            "DOMContentLoaded",
+            upgradePresentation
+        );
+
+    } else {
+
+        upgradePresentation();
+
+    }
 
 })();
+
 </script>
 
-</body>
-</html>
+<!-- END OF PRESENTATION DESIGN UPGRADE -->
